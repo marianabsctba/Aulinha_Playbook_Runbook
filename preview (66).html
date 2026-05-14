@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1.0" />
+<title>Be Safe Academy - Protocolo Alien: Playbook e Runbook</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+:root{
+  --bg:#020603;--panel:#07140d;--panel2:#0b1f13;--green:#00ff88;--green2:#b8ff66;
+  --text:#eafff3;--muted:#a3cdb5;--danger:#ff315d;--line:rgba(0,255,136,.28);
+  --shadow:0 0 30px rgba(0,255,136,.13), inset 0 0 20px rgba(0,255,136,.03);
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:Inter,system-ui,Segoe UI,Arial,sans-serif;color:var(--text);background:
+radial-gradient(circle at 20% 10%,rgba(0,255,136,.18),transparent 25%),
+radial-gradient(circle at 80% 20%,rgba(184,255,102,.12),transparent 28%),
+linear-gradient(135deg,#010302,#05170d 45%,#010302)}
+body{overflow-x:hidden;cursor:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><path fill="%2300ff88" stroke="%23000000" stroke-width="1.3" d="M16 2c-5 0-9 5-9 11 0 8 5 15 9 15s9-7 9-15c0-6-4-11-9-11z"/><ellipse cx="12" cy="14" rx="2.3" ry="4" fill="%23000000"/><ellipse cx="20" cy="14" rx="2.3" ry="4" fill="%23000000"/><path d="M12 22c2 2 6 2 8 0" stroke="%23000000" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>') 4 4, auto}
+button,a,.click{cursor:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" viewBox="0 0 32 32"><path fill="%23ff315d" stroke="%23000000" stroke-width="1.3" d="M16 2c-5 0-9 5-9 11 0 8 5 15 9 15s9-7 9-15c0-6-4-11-9-11z"/><ellipse cx="12" cy="14" rx="2.3" ry="4" fill="%23000000"/><ellipse cx="20" cy="14" rx="2.3" ry="4" fill="%23000000"/><path d="M12 22c2 2 6 2 8 0" stroke="%23000000" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>') 4 4, pointer!important}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:2;background:repeating-linear-gradient(to bottom,rgba(0,255,136,.04) 0 1px,transparent 2px 6px);mix-blend-mode:screen}
+.alien-bg{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.alien{position:absolute;left:-90px;top:var(--top);font-size:var(--size);opacity:.15;filter:drop-shadow(0 0 12px rgba(0,255,136,.9));animation:drift var(--dur) linear infinite;animation-delay:var(--delay)}
+.alien:before{content:"👽"}
+@keyframes drift{from{transform:translateX(-130px) rotate(-8deg)}50%{transform:translateX(55vw) translateY(-20px) rotate(8deg)}to{transform:translateX(calc(100vw + 160px)) rotate(-8deg)}}
+.screen{position:relative;z-index:3;min-height:100vh;padding:28px}
+.cover{display:grid;place-items:center}
+.hero{width:min(1180px,100%);display:grid;grid-template-columns:1.2fr .8fr;gap:22px;align-items:center}
+.brand{color:var(--green);letter-spacing:.08em;text-transform:uppercase;font-size:13px;font-weight:800;text-shadow:0 0 12px rgba(0,255,136,.7)}
+h1{font-size:clamp(48px,8vw,108px);line-height:.86;margin:16px 0;text-transform:uppercase;text-shadow:0 0 24px rgba(0,255,136,.4)}
+h1 span{color:var(--green)}
+h2{font-size:clamp(26px,4vw,42px);margin:0 0 14px;text-shadow:0 0 16px rgba(0,255,136,.3)}
+h3{color:var(--green2);margin-top:22px}
+p,li{line-height:1.65;color:#d8ffe9}
+.lead{font-size:18px;color:var(--muted);max-width:760px}
+.card,.module,.startbox,.console,.nav,.toolbar{background:linear-gradient(180deg,rgba(10,31,19,.88),rgba(2,8,5,.9));border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);backdrop-filter:blur(8px)}
+.startbox{padding:24px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.mini,.quote,.task,.node{border:1px solid rgba(0,255,136,.22);background:rgba(0,20,10,.52);border-radius:18px;padding:16px;box-shadow:inset 0 0 18px rgba(0,255,136,.04)}
+.quote{border-color:rgba(255,49,93,.35);background:rgba(35,4,12,.45);color:#ffe8ee}
+.input{width:100%;padding:15px 16px;border-radius:16px;border:1px solid var(--line);background:#020805;color:var(--text);font-size:16px;outline:none;margin:12px 0}
+.input:focus{box-shadow:0 0 0 3px rgba(0,255,136,.2)}
+.btn,.choice,.navbtn,.drag{border:1px solid rgba(0,255,136,.45);background:linear-gradient(180deg,#063b21,#03150c);color:var(--text);border-radius:16px;padding:13px 16px;font-weight:800;box-shadow:0 0 16px rgba(0,255,136,.12);transition:.15s;min-height:46px}
+.btn:hover,.choice:hover,.navbtn:hover,.drag:hover{transform:translateY(-1px);box-shadow:0 0 22px rgba(0,255,136,.35)}
+.btn.secondary{background:linear-gradient(180deg,#1b211b,#080b08);color:var(--muted)}
+button:disabled{opacity:.42;filter:grayscale(1);cursor:not-allowed!important}
+.course{display:none}
+.toolbar{display:flex;gap:14px;align-items:center;justify-content:space-between;padding:14px 16px;margin-bottom:18px;position:sticky;top:12px;z-index:5}
+.progress{height:12px;border:1px solid var(--line);border-radius:999px;background:#020805;flex:1;overflow:hidden}.bar{height:100%;width:0;background:linear-gradient(90deg,var(--green),var(--green2));box-shadow:0 0 18px rgba(0,255,136,.55)}
+.pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:7px 12px;color:var(--green);font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:.08em}
+.layout{display:grid;grid-template-columns:250px minmax(0,1fr) 360px;gap:18px;align-items:start}
+.nav,.console{padding:14px;position:sticky;top:96px}.navbtn{width:100%;text-align:left;margin-bottom:10px}.navbtn.active{border-color:var(--green);background:#073f24}
+.module{padding:24px;min-height:560px}
+.choices{display:grid;gap:12px;margin-top:16px}.choice{text-align:left}
+.timer{height:14px;border:1px solid rgba(255,49,93,.5);border-radius:999px;overflow:hidden;background:#130306;margin:16px 0}.timer-fill{height:100%;width:100%;background:linear-gradient(90deg,var(--green),#ffff66,var(--danger));transition:.2s}
+.console-head{display:flex;gap:10px;align-items:center;color:var(--green);font-weight:900;margin-bottom:10px}.lights span{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green);margin-right:4px}
+.console-body{height:330px;overflow:auto;border:1px solid rgba(0,255,136,.2);border-radius:16px;background:#010503;padding:12px;font-family:ui-monospace,Consolas,monospace;color:#baffd4;font-size:13px}
+.console-input{display:flex;gap:8px;margin-top:10px}.console-input input{flex:1;background:#010503;border:1px solid var(--line);border-radius:14px;color:var(--text);padding:12px}
+.task{display:flex;gap:10px;margin:8px 0}.task.done{border-color:var(--green);background:rgba(0,255,136,.08)}
+.soar{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}.node{text-align:center;min-height:92px}.node.done{border-color:var(--green);background:rgba(0,255,136,.1)}
+.drags{display:flex;gap:10px;flex-wrap:wrap}
+.toast{position:fixed;right:20px;bottom:20px;z-index:30;max-width:380px;padding:16px 18px;border-radius:18px;background:#160708;border:1px solid rgba(255,49,93,.55);box-shadow:0 0 28px rgba(255,49,93,.25);color:#fff}
+.certificate{width:1100px;max-width:100%;aspect-ratio:1.55;background:radial-gradient(circle at top left,rgba(0,255,136,.25),transparent 32%),linear-gradient(135deg,#020805,#0b2415 55%,#010302);border:2px solid var(--green);border-radius:30px;padding:34px;box-shadow:0 0 44px rgba(0,255,136,.45);color:#eafff3}
+.cert-inner{height:100%;border:1px solid rgba(0,255,136,.45);border-radius:24px;padding:34px;text-align:center;display:flex;flex-direction:column;justify-content:center;gap:18px}
+.cert-title{font-size:44px;font-weight:1000;color:var(--green);letter-spacing:.08em}.cert-name{font-size:46px;font-weight:1000}.cert-sub{font-size:18px;color:#cffff0}.cert-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.cert-box{border:1px solid var(--line);border-radius:18px;padding:16px}
+@media(max-width:980px){.hero,.layout{grid-template-columns:1fr}.nav,.console{position:relative;top:0}.toolbar{position:relative;top:0;flex-wrap:wrap}.grid,.soar{grid-template-columns:1fr}.screen{padding:16px}.module{min-height:auto}.cert-title{font-size:28px}.cert-name{font-size:32px}}
+</style>
+</head>
+<body>
+<div class="alien-bg" aria-hidden="true">
+  <span class="alien" style="--top:7%;--size:42px;--dur:24s;--delay:-2s"></span>
+  <span class="alien" style="--top:19%;--size:28px;--dur:31s;--delay:-13s"></span>
+  <span class="alien" style="--top:35%;--size:58px;--dur:22s;--delay:-8s"></span>
+  <span class="alien" style="--top:55%;--size:34px;--dur:29s;--delay:-17s"></span>
+  <span class="alien" style="--top:74%;--size:48px;--dur:26s;--delay:-11s"></span>
+  <span class="alien" style="--top:89%;--size:30px;--dur:35s;--delay:-21s"></span>
+</div>
+
+<section id="cover" class="screen cover">
+  <div class="hero">
+    <div>
+      <div class="brand">Be Safe Academy • Protocolo Alien</div>
+      <h1>Playbook<br><span>Runbook</span></h1>
+      <p class="lead">Aulinha com desafio para novatos entenderem a diferença entre executar procedimento e coordenar resposta a incidente. Porque quando a sirene toca, “verificar logs” num post-it não salva ninguém.</p>
+      <div class="grid">
+        <div class="mini"><b>Runbook</b><br>Passo a passo operacional, repetível, testável e executável por alguém cansado às 03h17.</div>
+        <div class="mini"><b>Playbook</b><br>Fluxo de resposta: quem faz, quando escala, como comunica, o que conter e como encerrar.</div>
+      </div>
+    </div>
+    <div class="startbox">
+      <h2>Embarque na Nostromo SOC-01</h2>
+      <p>Digite o nome do aluno para liberar a missão e gerar o certificado PNG ao final.</p>
+      <input id="studentName" class="input" placeholder="Nome do aluno" autocomplete="name" />
+      <button class="btn" id="startBtn">Iniciar aulinha</button>
+      <button class="btn secondary" id="muteBtn0">Som: ligado</button>
+      <p style="color:var(--muted);font-size:13px">Progresso salvo localmente neste navegador.</p>
+    </div>
+  </div>
+</section>
+
+<section id="course" class="screen course">
+  <div class="toolbar">
+    <div><b>Be Safe Academy</b> • Protocolo Alien</div>
+    <div class="progress"><div id="progressBar" class="bar"></div></div>
+    <div class="pill" id="scorePill">Score 0%</div>
+    <button class="btn secondary" id="muteBtn">Som: ligado</button>
+  </div>
+  <div class="layout">
+    <aside class="nav" id="nav"></aside>
+    <main class="main" id="main"></main>
+    <aside class="console">
+      <div class="console-head"><div class="lights"><span></span><span></span><span></span></div><b>Terminal Nostromo</b></div>
+      <div class="console-body" id="consoleBody"></div>
+      <div class="console-input"><input id="cmd" placeholder="digite help" /><button class="btn" id="cmdBtn">Enviar</button></div>
+    </aside>
+  </div>
+</section>
+
+<script>
+(function(){
+'use strict';
+const UNLOCKED = new URLSearchParams(location.search).has('unlocked');
+const KEY='besafe_alien_clean_final_v1';
+let muted=false,timer=null,timeLeft=60,activeQuestion=null;
+const modules=[
+ {title:'Briefing',kind:'lesson'},
+ {title:'Runbook',kind:'lesson'},
+ {title:'Playbook',kind:'lesson'},
+ {title:'Laboratório',kind:'lab'},
+ {title:'Desafio',kind:'quiz'},
+ {title:'Mini-SOAR',kind:'soar'},
+ {title:'Certificado',kind:'final'}
+];
+const requiredCmds=['help','case open ALIEN-426','triage host nostromo-07','collect ioc','isolate endpoint','escalate ir'];
+const qs=[
+{q:'Um endpoint executou comportamento suspeito e conexão externa incomum. Qual é a melhor primeira decisão?',a:[['Abrir o caso, validar evidências mínimas, identificar host/usuário/processo e seguir o runbook de triagem antes de conter.',1],['Isolar todos os endpoints da empresa imediatamente, porque agressividade sempre parece competência.',0],['Avisar a diretoria antes de validar qualquer evidência técnica.',0],['Fechar o alerta porque ferramenta também gera falso positivo.',0]]},
+{q:'Durante a triagem, aparecem dois hosts afetados e um usuário com privilégio elevado. O que muda?',a:[['A severidade deve ser reavaliada e o playbook de incidente deve ser acionado, chamando os runbooks técnicos necessários.',1],['Nada muda, porque dois hosts ainda cabem em uma planilha triste.',0],['Apenas trocar a senha do usuário e encerrar o caso.',0],['Executar contenção sem registrar evidência, para ganhar velocidade estética.',0]]},
+{q:'Qual frase descreve melhor um runbook bem escrito?',a:[['Procedimento executável, com entradas, passos, evidências esperadas, critérios de sucesso, rollback e ponto de escalonamento.',1],['Um texto motivacional dizendo para verificar logs e manter a calma.',0],['Um desenho bonito de arquitetura sem instrução operacional.',0],['Uma lista de ferramentas favoritas do analista sênior.',0]]},
+{q:'Qual frase descreve melhor um playbook de resposta a incidente?',a:[['Fluxo de coordenação por tipo de incidente, com papéis, severidade, comunicação, contenção, recuperação e pós-incidente.',1],['Um comando único que resolve ransomware sem reunião, sem evidência e sem realidade.',0],['Um checklist exclusivo de cliques dentro de uma ferramenta.',0],['Um documento que só o gestor entende e ninguém executa.',0]]},
+{q:'Depois da contenção, qual ação fecha melhor o ciclo?',a:[['Validar erradicação, recuperar com segurança, documentar evidências, atualizar runbooks/playbook e registrar lições aprendidas.',1],['Apagar os logs para reduzir ansiedade operacional.',0],['Encerrar o ticket assim que o alerta parar de piscar.',0],['Mandar “resolvido” no chat e torcer para o organismo respeitar.',0]]}
+];
+let state=load();
+
+function def(){return{name:'',current:0,unlocked:0,done:{},tasks:{},answers:{},quizOrder:null,soar:[],score:0}}
+function load(){try{return Object.assign(def(),JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){return def()}}
+function save(){localStorage.setItem(KEY,JSON.stringify(state))}
+function esc(s){return String(s||'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]))}
+function shuffle(a){return a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1])}
+function beep(type='click'){if(muted)return;try{const c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.type=type==='alert'?'sawtooth':'triangle';o.frequency.value=type==='alert'?120:540;g.gain.setValueAtTime(.045,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.16);o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+.16)}catch(e){}}
+function toast(msg){const t=document.createElement('div');t.className='toast';t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),2600)}
+function showCourse(){document.getElementById('cover').style.display='none';document.getElementById('course').style.display='block'}
+function updateProgress(){const pct=Math.round(Object.keys(state.done||{}).length/(modules.length-1)*100);document.getElementById('progressBar').style.width=Math.min(100,pct)+'%';document.getElementById('scorePill').textContent='Score '+Math.round(state.score||0)+'%'}
+function renderNav(){document.getElementById('nav').innerHTML=modules.map((m,i)=>{const lock=!UNLOCKED&&i>state.unlocked;return `<button class="navbtn ${i===state.current?'active':''}" ${lock?'disabled':''} data-go="${i}">${lock?'🔒':'👽'} ${i+1}. ${m.title}</button>`}).join('')}
+function render(){showCourse();renderNav();updateProgress();renderMain();renderConsole();bindDynamic()}
+function go(i){if(!UNLOCKED&&i>state.unlocked){toast('Módulo trancado. Primeiro sobreviva ao anterior.');return}state.current=i;save();render()}
+function unlockNext(){state.done[state.current]=true;state.unlocked=Math.max(state.unlocked,state.current+1);state.current=Math.min(state.current+1,modules.length-1);save();render()}
+
+function lesson(i){
+ if(i===0)return `<div class="module"><span class="pill">Aula para novatos</span><h2>Briefing: quando a nave apita</h2><p><b>Runbook</b> e <b>playbook</b> são documentos de resposta a incidente, mas não fazem a mesma coisa.</p><div class="grid"><div class="mini"><b>Runbook serve para executar</b><br>Mostra o passo a passo de uma tarefa: coletar evidência, isolar host, bloquear indicador, validar hash, abrir ticket e escalar.</div><div class="mini"><b>Playbook serve para coordenar</b><br>Define gatilhos, severidade, papéis, comunicação, contenção, recuperação e pós-incidente.</div></div><div class="quote">Resumo honesto: runbook é o COMO fazer. Playbook é O QUE fazer, QUANDO fazer e COM QUEM fazer.</div><button class="btn" data-next>Entendi o briefing</button></div>`;
+ if(i===1)return `<div class="module"><span class="pill">Runbook</span><h2>Runbook: procedimento sem poesia</h2><p>Runbook é um procedimento operacional detalhado. Ele precisa ser repetível, testável e claro o bastante para alguém executar sob pressão.</p><h3>Pra que serve?</h3><ul><li>Padronizar execução técnica.</li><li>Reduzir erro humano.</li><li>Treinar novatos com segurança.</li><li>Gerar evidência para auditoria e investigação.</li><li>Virar base para automação em SOAR ou scripts.</li></ul><h3>Exemplo de runbook: isolar endpoint suspeito</h3><div class="mini"><b>Objetivo:</b> conter um host suspeito sem perder evidência.<br><br><b>Entradas:</b> hostname, usuário, horário, processo, hash e destino externo.<br><br><b>Passos:</b><br>1. Validar alerta e horário do evento.<br>2. Confirmar host, usuário e processo pai.<br>3. Coletar hash, linha de comando e conexões.<br>4. Registrar evidência no ticket.<br>5. Isolar o endpoint pelo EDR ou controle aprovado.<br>6. Confirmar isolamento.<br>7. Escalar se houver lateralização, VIP, dado sensível ou múltiplos hosts.<br><br><b>Critério de sucesso:</b> host isolado, evidências anexadas e risco reduzido.<br><b>Rollback:</b> remover isolamento somente com aprovação registrada.</div><div class="quote">“Verificar logs” não é runbook. É preguiça com fonte corporativa.</div><button class="btn" data-next>Avançar para Playbook</button></div>`;
+ return `<div class="module"><span class="pill">Playbook</span><h2>Playbook: coordenação da crise</h2><p>Playbook é o fluxo macro para responder a um tipo de incidente. Ele organiza pessoas, decisões, comunicação e etapas de resposta.</p><h3>Pra que serve?</h3><ul><li>Definir quando um alerta vira incidente.</li><li>Classificar severidade e impacto.</li><li>Acionar SOC, IR, infraestrutura, jurídico, privacidade e liderança.</li><li>Controlar comunicação interna e externa.</li><li>Conectar contenção, erradicação, recuperação e lições aprendidas.</li></ul><h3>Exemplo de playbook: malware crítico</h3><div class="mini"><b>Gatilhos:</b> múltiplos hosts afetados, credencial privilegiada, lateralização, indisponibilidade, dado sensível ou serviço crítico.<br><br><b>Fluxo:</b><br>1. Confirmar incidente e abrir registro oficial.<br>2. Classificar severidade e impacto de negócio.<br>3. Acionar times responsáveis.<br>4. Chamar runbooks técnicos de triagem, contenção, bloqueio e evidência.<br>5. Comunicar liderança com fatos e próximos marcos.<br>6. Erradicar causa raiz e recuperar com validação.<br>7. Registrar lições aprendidas e atualizar documentação.</div><div class="grid"><div class="mini"><b>Playbook chama runbooks</b><br>O playbook decide que contenção precisa acontecer. O runbook ensina como conter.</div><div class="mini"><b>Runbook não substitui playbook</b><br>Executar certo a tarefa errada continua sendo errado. Só fica mais rápido.</div></div><button class="btn" data-next>Ir para laboratório</button></div>`;
+}
+function renderMain(){const k=modules[state.current].kind;if(k==='lesson')document.getElementById('main').innerHTML=lesson(state.current);else if(k==='lab')renderLab();else if(k==='quiz')renderQuiz();else if(k==='soar')renderSoar();else renderFinal()}
+function renderLab(){
+ const done=requiredCmds.filter(c=>state.tasks[c]).length;
+ document.getElementById('main').innerHTML=`<div class="module"><span class="pill">Laboratório guiado</span><h2>Terminal e evidências</h2><p>Execute um mini-runbook no terminal. Use <b>help</b>, abra o caso, faça triagem, colete IOC, isole o endpoint e escale para IR.</p>${requiredCmds.map(c=>`<div class="task ${state.tasks[c]?'done':''}"><b>${state.tasks[c]?'✓':'□'}</b><span>${c}</span></div>`).join('')}<button class="btn" id="finishLabBtn" ${done<requiredCmds.length&&!UNLOCKED?'disabled':''} data-next>Concluir laboratório</button></div>`;
+ bindDynamic();
+}
+function renderQuiz(){clearInterval(timer);if(!state.quizOrder||state.quizOrder.length!==qs.length)state.quizOrder=shuffle(qs.map((_,i)=>i));state.answers=state.answers||{};const answered=Object.keys(state.answers).length;if(answered>=qs.length){const correct=Object.values(state.answers).filter(Boolean).length;state.score=Math.round(correct/qs.length*100);const approved=state.score>=70||UNLOCKED;save();document.getElementById('main').innerHTML=`<div class="module"><span class="pill">Desafio concluído</span><h2>Resultado da contenção</h2><p>Você finalizou as 5 decisões do incidente.</p><div class="grid"><div class="mini"><b>Acertos</b><br>${correct}/${qs.length}</div><div class="mini"><b>Score</b><br>${state.score}%</div></div><div class="quote">${approved?'Aprovado. A nave continua respirando.':'Você ainda não atingiu 70%. Refazer é melhor do que virar estudo de caso.'}</div><div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:16px"><button class="btn secondary" id="retryBtn">Refazer questões</button>${approved?'<button class="btn" id="soarBtn">Avançar para Mini-SOAR</button>':''}</div></div>`;bindDynamic();return}
+const qn=state.quizOrder[answered];activeQuestion=qn;const q=qs[qn];const choices=shuffle(q.a.map(v=>({text:v[0],ok:!!v[1]})));document.getElementById('main').innerHTML=`<div class="module"><span class="pill">Desafio ${answered+1}/${qs.length}</span><h2>Decisão operacional</h2><p>${q.q}</p><div class="timer"><div id="timerFill" class="timer-fill"></div></div><div class="choices">${choices.map(c=>`<button class="choice" data-answer="${c.ok}">${c.text}</button>`).join('')}</div><button class="btn secondary" style="margin-top:14px" id="retryBtn">Refazer questões</button><div class="quote" style="margin-top:14px">Todas parecem plausíveis. A melhor decisão protege evidência, reduz impacto e respeita o fluxo operacional.</div></div>`;bindDynamic();startTimer()}
+function startTimer(){clearInterval(timer);timeLeft=60;timer=setInterval(()=>{timeLeft--;const f=document.getElementById('timerFill');if(f)f.style.width=Math.max(0,timeLeft/60*100)+'%';if(timeLeft<=0){clearInterval(timer);answer(false)}},1000)}
+function answer(ok){clearInterval(timer);if(activeQuestion===null)return;state.answers[String(activeQuestion)]=!!ok;activeQuestion=null;save();beep(ok?'click':'alert');toast(ok?'Boa decisão.':'Registrado. Dá para refazer no final.');setTimeout(renderQuiz,220)}
+function retryQuiz(){clearInterval(timer);state.answers={};state.score=0;state.quizOrder=shuffle(qs.map((_,i)=>i));activeQuestion=null;save();renderQuiz()}
+function goSoar(){state.done[state.current]=true;state.unlocked=Math.max(state.unlocked,5);state.current=5;save();render()}
+function renderSoar(){const order=['Triagem técnica','Classificação de severidade','Contenção inicial','Escalonamento IR','Comunicação e jurídico','Erradicação e recuperação'];state.soar=state.soar||[];const chosen=state.soar;document.getElementById('main').innerHTML=`<div class="module"><span class="pill">Mini-SOAR</span><h2>Monte o playbook correto</h2><p>Clique nos blocos na ordem correta. Aqui você está montando o fluxo macro do playbook.</p><div class="soar">${order.map((s,i)=>`<div class="node ${chosen[i]===s?'done':''}"><b>${i+1}</b><br>${chosen[i]||'Aguardando etapa'}</div>`).join('')}</div><h3>Blocos disponíveis</h3><div class="drags">${shuffle(order).map(s=>`<button class="drag" data-step="${s}">${s}</button>`).join('')}</div><div class="quote">SOAR ajuda a registrar, orquestrar e automatizar partes repetíveis. Mas decisão ruim automatizada continua sendo decisão ruim... só que em escala.</div><button class="btn" ${(chosen.length===order.length||UNLOCKED)?'':'disabled'} data-next>Concluir fluxo</button><button class="btn secondary" id="resetSoar">Resetar fluxo</button></div>`;bindDynamic()}
+function pickStep(s){const order=['Triagem técnica','Classificação de severidade','Contenção inicial','Escalonamento IR','Comunicação e jurídico','Erradicação e recuperação'];const exp=order[state.soar.length];if(s!==exp){beep('alert');toast('Ordem errada. Playbook fora de ordem vira coreografia do caos.');return}state.soar.push(s);save();beep();renderSoar()}
+function renderFinal(){const ok=(state.score>=70&&state.soar&&state.soar.length>=6)||UNLOCKED;document.getElementById('main').innerHTML=`<div class="module"><span class="pill">Certificado</span><h2>Conclusão da aulinha</h2><p>Para gerar certificado, precisa atingir 70% no desafio e concluir o Mini-SOAR.</p><div class="grid"><div class="mini"><b>Score</b><br>${state.score||0}%</div><div class="mini"><b>SOAR</b><br>${state.soar&&state.soar.length>=6?'Concluído':'Pendente'}</div></div><br><button class="btn" ${ok?'':'disabled'} id="certBtn">Gerar certificado PNG</button><button class="btn secondary" id="restartAll">Refazer tudo</button><div id="certArea" class="cert-card" style="margin-top:18px"></div></div>`;bindDynamic()}
+function makeCert(){const date=new Date().toLocaleDateString('pt-BR');const hash=Math.random().toString(16).slice(2,10).toUpperCase();document.getElementById('certArea').innerHTML=`<div id="cert" class="certificate"><div class="cert-inner"><div class="brand">Be Safe Academy • Protocolo Alien</div><div class="cert-title">CERTIFICADO DE CONCLUSÃO</div><div class="cert-sub">Aula prática de Playbook e Runbook para resposta a incidentes</div><div class="cert-name">${esc(state.name||'Aluno Teste')}</div><div class="cert-sub">concluiu o treinamento com score de <b>${state.score||100}%</b>, demonstrando domínio inicial em documentação operacional, triagem, contenção, escalonamento e coordenação de resposta.</div><div class="cert-grid"><div class="cert-box"><b>Competências:</b><br>Runbook executável, Playbook de IR, severidade, evidências, comunicação e lições aprendidas.</div><div class="cert-box"><b>Instrutora:</b><br>Mariana BS — Instrutora<br><b>Data:</b> ${date}<br><b>Hash:</b> ${hash}</div></div></div></div><br><button class="btn" id="downloadCert">Baixar PNG</button>`;bindDynamic()}
+function downloadCert(){const cert=document.getElementById('cert');if(!cert)return;if(window.html2canvas){html2canvas(cert,{backgroundColor:null,scale:2}).then(canvas=>{const a=document.createElement('a');a.download='certificado_be_safe_playbook_runbook.png';a.href=canvas.toDataURL('image/png');a.click()})}else toast('Abra com internet para carregar a exportação PNG.')}
+function renderConsole(){const b=document.getElementById('consoleBody');if(!b)return;b.innerHTML=`<div>&gt; Terminal Nostromo pronto.</div><div>&gt; Digite <b>help</b> para ver comandos do laboratório.</div>`}
+function runCmd(){const input=document.getElementById('cmd'),b=document.getElementById('consoleBody');const c=(input.value||'').trim();if(!c)return;input.value='';const lc=c.toLowerCase();let out='';const canon=requiredCmds.find(x=>x.toLowerCase()===lc);if(lc==='help'){state.tasks.help=true;out='Comandos: '+requiredCmds.join(' | ')}else if(canon){state.tasks[canon]=true;out='OK: '+canon+' executado e evidência registrada.'}else out='Comando não reconhecido. Digite help. A nave julga, mas ajuda.';b.innerHTML+=`<div>&gt; ${esc(c)}</div><div>${esc(out)}</div>`;b.scrollTop=b.scrollHeight;save();if(modules[state.current].kind==='lab')renderLab()}
+function toggleMute(){muted=!muted;document.querySelectorAll('#muteBtn,#muteBtn0').forEach(x=>x.textContent=muted?'Som: desligado':'Som: ligado')}
+function start(){const input=document.getElementById('studentName');const name=(input.value||'').trim();if(!name){toast('Digite o nome do aluno primeiro. Certificado para entidade anônima não passa na auditoria.');input.focus();return}state.name=name;state.current=0;state.unlocked=Math.max(state.unlocked,0);save();beep();render()}
+function bindDynamic(){
+ document.querySelectorAll('[data-next]').forEach(b=>{b.onclick=function(e){if(e)e.preventDefault();unlockNext();};});
+ document.querySelectorAll('[data-go]').forEach(b=>{b.onclick=function(e){if(e)e.preventDefault();go(Number(b.dataset.go));};});
+ document.querySelectorAll('[data-answer]').forEach(b=>{b.onclick=function(e){if(e)e.preventDefault();answer(b.dataset.answer==='true');};});
+ document.querySelectorAll('[data-step]').forEach(b=>{b.onclick=function(e){if(e)e.preventDefault();pickStep(b.dataset.step);};});
+ const r=document.getElementById('retryBtn');if(r)r.onclick=function(e){if(e)e.preventDefault();retryQuiz();};
+ const s=document.getElementById('soarBtn');if(s)s.onclick=function(e){if(e)e.preventDefault();goSoar();};
+ const rs=document.getElementById('resetSoar');if(rs)rs.onclick=function(e){if(e)e.preventDefault();state.soar=[];save();renderSoar();};
+ const c=document.getElementById('certBtn');if(c)c.onclick=function(e){if(e)e.preventDefault();makeCert();};
+ const d=document.getElementById('downloadCert');if(d)d.onclick=function(e){if(e)e.preventDefault();downloadCert();};
+ const all=document.getElementById('restartAll');if(all)all.onclick=function(e){if(e)e.preventDefault();localStorage.removeItem(KEY);location.reload();};
+}
+
+document.addEventListener('click',function(e){
+ const b=e.target.closest('button'); if(!b) return;
+ if(b.matches('[data-next]')){e.preventDefault();unlockNext();return;}
+ if(b.matches('[data-go]')){e.preventDefault();go(Number(b.dataset.go));return;}
+ if(b.matches('[data-answer]')){e.preventDefault();answer(b.dataset.answer==='true');return;}
+ if(b.matches('[data-step]')){e.preventDefault();pickStep(b.dataset.step);return;}
+ if(b.id==='finishLabBtn'){e.preventDefault();unlockNext();return;}
+},true);
+
+document.getElementById('startBtn').onclick=start;document.getElementById('muteBtn0').onclick=toggleMute;document.getElementById('muteBtn').onclick=toggleMute;document.getElementById('cmdBtn').onclick=runCmd;document.getElementById('cmd').addEventListener('keydown',e=>{if(e.key==='Enter')runCmd()});document.getElementById('studentName').addEventListener('keydown',e=>{if(e.key==='Enter')start()});
+})();
+</script>
+</body>
+</html>
